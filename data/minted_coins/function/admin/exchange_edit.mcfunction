@@ -18,4 +18,4 @@ execute unless data storage minted_coins:tmp {new_name:""} run data modify stora
 function minted_coins:admin/mint_update with storage minted_coins:tmp entry
 scoreboard players add $config_ver minted_coins.data 1
 tellraw @s {translate:"chat.minted_coins.exchange_edited",fallback:"✔ Exchange office updated: %s",color:"green",with:[{nbt:"entry.name",storage:"minted_coins:tmp",interpret:true,color:"gold"}]}
-function minted_coins:admin/bank_page
+function minted_coins:admin/mints_back

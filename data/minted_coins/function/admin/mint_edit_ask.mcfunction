@@ -8,9 +8,8 @@ execute if data storage minted_coins:tmp entry{kind:"exchange"} run return 0
 data modify storage minted_coins:tmp form set value {d:"$"}
 data modify storage minted_coins:tmp form.id set from storage minted_coins:tmp entry.id
 function minted_coins:admin/mint_edit_form with storage minted_coins:tmp form
-execute store result score $value minted_coins.data run data get storage minted_coins:tmp entry.bank
-scoreboard players add $value minted_coins.data 600000
-execute store result storage minted_coins:tmp form.page int 1 run scoreboard players get $value minted_coins.data
+# its Back button comes back to the mints list, at the same page
+data modify storage minted_coins:tmp form.page set value 5
 function minted_coins:admin/mint_form with storage minted_coins:tmp form
 data modify storage minted_coins:tmp show.dialog.title[2] set value {translate:"dialog.minted_coins.edit.title",fallback:"Edit %s",with:[],color:"gold"}
 data modify storage minted_coins:tmp show.dialog.title[2].with append from storage minted_coins:tmp entry.name

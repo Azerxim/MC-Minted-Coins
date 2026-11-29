@@ -8,4 +8,4 @@ function minted_coins:admin/mint_unregister with storage minted_coins:tmp entry
 scoreboard players add $config_ver minted_coins.data 1
 tellraw @s {translate:"chat.minted_coins.removed",fallback:"✔ Mint removed: %s",color:"green",with:[{nbt:"entry.name",storage:"minted_coins:tmp",interpret:true,color:"gold"}]}
 execute store result score $target minted_coins.data run data get storage minted_coins:tmp entry.bank
-function minted_coins:admin/bank_page
+function minted_coins:admin/mints_back

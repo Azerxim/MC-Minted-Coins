@@ -17,4 +17,4 @@ function minted_coins:shop/at with storage minted_coins:tmp at
 function minted_coins:shop/unregister with storage minted_coins:tmp shop
 tellraw @s {translate:"chat.minted_coins.shop.removed",fallback:"✔ Shop removed: %s",color:"green",with:[{nbt:"shop.name",storage:"minted_coins:tmp",interpret:true,color:"gold"}]}
 execute store result score $target minted_coins.data run data get storage minted_coins:tmp shop.bank
-function minted_coins:admin/bank_page
+function minted_coins:admin/shops_back

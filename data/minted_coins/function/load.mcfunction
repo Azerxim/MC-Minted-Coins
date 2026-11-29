@@ -18,6 +18,11 @@ scoreboard objectives add minted_coins.shop_ver dummy
 scoreboard objectives remove minted_coins.shop_cd
 # players authorized by /function minted_coins:mint/menu
 scoreboard objectives add minted_coins.op dummy
+# where each player is in the menu: the list shown (1 banks, 2 mints of a bank, 3 shops of a bank), its bank and its pages
+scoreboard objectives add minted_coins.view dummy
+scoreboard objectives add minted_coins.view_id dummy
+scoreboard objectives add minted_coins.view_page dummy
+scoreboard objectives add minted_coins.list_page dummy
 # purses: ticks left before the bundle refills after a right click (earlier development versions: purse_use, purse)
 scoreboard objectives remove minted_coins.purse_use
 scoreboard objectives remove minted_coins.purse

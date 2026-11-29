@@ -8,9 +8,8 @@ data modify storage minted_coins:tmp xqueue set from storage minted_coins:regist
 execute store result score $own minted_coins.data run data get storage minted_coins:tmp form.own
 function minted_coins:admin/exchange_form_next
 execute store result score $partners minted_coins.data if data storage minted_coins:tmp form.inputs[{type:"minecraft:boolean"}]
-scoreboard players operation $value minted_coins.data = $own minted_coins.data
-scoreboard players add $value minted_coins.data 600000
-execute store result storage minted_coins:tmp form.page int 1 run scoreboard players get $value minted_coins.data
+# its Back button comes back to the mints list, at the same page
+data modify storage minted_coins:tmp form.page set value 5
 function minted_coins:admin/exchange_form_dialog with storage minted_coins:tmp form
 data modify storage minted_coins:tmp show.dialog.title[2] set from storage minted_coins:tmp form.title
 data modify storage minted_coins:tmp show.dialog.actions[0].label set from storage minted_coins:tmp form.confirm

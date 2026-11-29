@@ -196,7 +196,7 @@
         "width": 260,
         "contents": {
           "translate": "dialog.minted_coins.help.access",
-          "fallback": "Operators open this menu with /function minted_coins:mint/menu, which also lets them open it later with /trigger minted_coins.mint.menu. Creating or editing a bank or a mint runs an operator command: Minecraft asks you to confirm it."
+          "fallback": "Operators open this menu with /function minted_coins:mint/menu, which also lets them open it later with /trigger minted_coins.mint.menu. Creating or editing a bank or a mint runs an operator command: Minecraft asks you to confirm it. On the page of a bank, an operator can name owners: online players who then open the menu with /trigger minted_coins.mint.menu, without being operators, to place and remove the mints and exchange offices of the bank and remove its shops."
         }
       }
     }
