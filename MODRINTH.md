@@ -65,7 +65,7 @@ Operators open the menu once with `/function minted_coins:mint/menu`, then use `
 
 **Exchange rate.** It follows the metal: if one bank strikes 8 gold coins per ingot and the other 9, 9 coins of the second are worth 8 of the first. The office's commission comes on top, rounded against the player, within 2 %.
 
-**Shops.** The licence price is set for each bank. The merchant needs 3 free blocks above the container. An offer keeps the exact item, enchantments and name included. **Rename** gives the shop the name of a name tag, **Hide the name** keeps it from floating above the merchant, and **Close the shop…** unlocks the container and hands the licence back. Nothing in vanilla stops a player from breaking the container: protect shops with your server's usual means (claims, adventure mode, spawn protection).
+**Shops.** The licence price is set for each bank. The merchant needs 3 free blocks above the container. An offer keeps the exact item, enchantments and name included. **Rename** gives the shop the name of a name tag, **Show the name** makes it float above the merchant (it is hidden by default), and **Close the shop…** unlocks the container and hands the licence back. Nothing in vanilla stops a player from breaking the container: protect shops with your server's usual means (claims, adventure mode, spawn protection).
 
 **Bank owners.** Owners place mints with every trade except the coins of other banks, and exchange offices for every other bank at 10 coins for 9. They also remove the bank's shops. They don't change names or rates: in vanilla, a player who isn't an operator can only send numbers from a dialog. An operator can edit what they placed.
 
