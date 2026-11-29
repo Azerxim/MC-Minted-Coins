@@ -1,1 +1,5 @@
-$tellraw @s ["",{text:" • ",color:"dark_gray"},{nbt:"entry.name",storage:"minted_coins:tmp",interpret:true,color:"yellow"},{text:"  $(bx) $(by) $(bz) · $(dim)\n   ",color:"gray"},{nbt:"rates[]",storage:"minted_coins:tmp",interpret:true,separator:{text:" · ",color:"gray"},color:"gray"},{text:"  "},{translate:"chat.minted_coins.teleport",fallback:"[Teleport]",color:"aqua",click_event:{action:"run_command",command:"trigger minted_coins set $(goto)"}},{text:" "},{translate:"chat.minted_coins.remove",fallback:"[Remove]",color:"red",click_event:{action:"run_command",command:"trigger minted_coins set $(remove)"}}]
+# with storage minted_coins:tmp entry (a bank, page = trigger value of its page): appends its button to the banks list dialog
+$data modify storage minted_coins:tmp button set value {label:"",tooltip:"",width:300,action:{type:"minecraft:run_command",command:"trigger minted_coins.mint.menu set $(page)"}}
+data modify storage minted_coins:tmp button.label set from storage minted_coins:tmp entry.name
+data modify storage minted_coins:tmp button.tooltip set from storage minted_coins:tmp joined
+data modify storage minted_coins:tmp list.actions append from storage minted_coins:tmp button
