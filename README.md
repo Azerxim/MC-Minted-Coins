@@ -2,7 +2,7 @@
 
 # Minted Coins
 
-A currency nobody can counterfeit. Coins are struck by **mints**: merchants that the server's operators place in the world. No recipe produces coins, so the only way to get them is to bring metal to a mint.
+A currency nobody can counterfeit. Coins are struck by **mints**: merchants that the server's operators, or the players they trust with a bank, place in the world. No recipe produces coins, so the only way to get them is to bring metal to a mint.
 
 ## Features
 
@@ -40,11 +40,11 @@ Players can open their own **shop**: a villager that sells and buys goods for co
 
 - **Licence**: mints with the *Shop licence* trade sell it at the price set by their bank (for instance 5 gold coins; 0 = no licence). Using it (like eating, for a moment) while looking at a chest or barrel, within 5 blocks, opens the shop: a merchant stands on the container, a sign floats above it, and the player gets the **shop key**. The merchant needs 3 free blocks above the container; otherwise the licence is handed back.
 - **Stock**: the container only opens for a player holding the key in their main hand. Everything the shop sells comes out of it, everything it buys or earns goes into it (on top of it when it is full).
-- **Offers**: carrying the key, click the sign above the merchant. Hold the goods in the main hand and their price, in coins of any bank, in the off hand: the stack sizes give the quantity and the price (4 bread in the main hand and 3 coins in the off hand: 4 bread for 3 coins). **Sell** makes the merchant sell the goods for the coins, **Buy** makes it buy them. The exact item is kept, enchantments and name included. A shop has up to 12 offers, each removable from the same menu, which also shows what the stock allows for each one. **Rename** gives the shop the name of the item in the main hand (a name tag renamed in an anvil); **Close the shop…** unlocks the container with everything in it and hands the licence back.
+- **Offers**: carrying the key, click the sign above the merchant. Hold the goods in the main hand and their price, in coins of any bank, in the off hand: the stack sizes give the quantity and the price (4 bread in the main hand and 3 coins in the off hand: 4 bread for 3 coins). **Sell** makes the merchant sell the goods for the coins, **Buy** makes it buy them. The exact item is kept, enchantments and name included. A shop has up to 12 offers, each removable from the same menu, which also shows what the stock allows for each one. **Rename** gives the shop the name of the item in the main hand (a name tag renamed in an anvil); **Hide the name** stops the name from floating above the merchant (it still shows when a player looks straight at it, and in its trading screen), and **Show the name** brings it back; **Close the shop…** unlocks the container with everything in it and hands the licence back.
 - **Trades** run out with the stock: a sale can be used as many times as there are goods, a purchase as many times as there are coins to pay. When the owner adds or takes out goods, or a trade brings coins in, the merchant follows within a second. A trading screen open on it stays open: a trade the stock no longer covers is refused, and new stock shows the next time the screen opens.
 - **The key** is an item: whoever holds it manages the shop. Give it to someone and they own the shop.
 
-Operators see the shops of each bank (the bank that issued their licence) on its page, to teleport to them or remove them. In vanilla, nothing stops a player from breaking the container or putting a hopper under it: protect shops with the usual means of the server (claims, adventure mode, spawn protection).
+Operators see the shops of each bank (the bank that issued their licence) in its **Shops** list, to teleport to them or remove them; owners of the bank can remove them too. In vanilla, nothing stops a player from breaking the container or putting a hopper under it: protect shops with the usual means of the server (claims, adventure mode, spawn protection).
 
 ### Small change
 
@@ -80,18 +80,35 @@ The menu relies on Minecraft's own operator system: no tag or role to set up. An
 /function minted_coins:mint/menu
 ```
 
-This also authorizes them: from then on, `/trigger minted_coins.mint.menu` opens the menu, even after a reconnection. Every player can type the trigger, but players who were never authorized only get a message in the chat explaining that the menu is for operators.
+This also authorizes them: from then on, `/trigger minted_coins.mint.menu` opens the menu, even after a reconnection. Every player can type the trigger, but players who were never authorized only get a message in the chat explaining that the menu is for operators and bank owners.
 
 - **New bank…**: a field sets the name of the bank, then, for each coin, a field sets its name and a slider sets the coins per ingot or diamond (8 by default, 0 to leave a coin out); a slider sets its conversion order (copper 1, iron 2, gold 3, diamond 4 by default, 0 for none); a checkbox adds small change and a field sets the small coin name (`%s` = the coin name). A name left empty is taken from a renamed item: the item in your main hand (a name tag renamed in an anvil, for instance) names the bank, a gold nugget renamed *Aldorian Crown* in your inventory names the gold coins, a renamed copper or iron nugget names the copper or iron coins, renamed prismarine crystals name the diamond coins. These items are only read, not consumed. Otherwise the defaults are *Bank #N*, *Gold Coin*, *Copper Coin*, *Iron Coin* and *Diamond Coin*. A name can't contain a double quote (`"`).
-- **Banks**: one button per bank (hover it to see its rates). Each opens the page of the bank, with its rates, one button per mint, and:
-  - **New mint here…**: a field sets the name of the mint (empty = the name of the bank) and checkboxes its families of trades. The mint appears 2 blocks in front of you.
+- **Banks**: one button per bank (hover it to see its rates), 6 per page with **◀ Previous page** and **Next page ▶**. Each opens the page of the bank: its rates, then these buttons:
+  - **Mints and exchange offices (N)**: the list of its mints and exchange offices, 6 per page, with two more buttons:
+    - **New mint here…**: a field sets the name of the mint (empty = the name of the bank) and checkboxes its families of trades. The mint appears 2 blocks in front of you.
+    - **New exchange office here…**: a field sets its name (empty = *Exchange office of* the bank), two sliders its rate (coins given, coins given back) and one checkbox per other bank sets the banks it changes with. It appears 2 blocks in front of you.
+  - **Shops (N)**: the shops opened with a licence of the bank, 6 per page, to teleport to them or remove them.
+  - **Owners (N)…**: the players who manage the bank without being operators (see *Bank owners* below).
   - **Edit bank…**: the same fields as **New bank…**, filled with the current values (a name left empty keeps the current one). Every mint of the bank rebuilds its trades. Renamed coins: the coins already struck keep their old name, and the mints offering conversion get a recoinage trade that exchanges them one for one for coins under the new name (small coins too, when the bank has small change, including when only the small coin name changed). Each former name keeps its trade; going back to a former name removes it. A coin set to 0 is no longer struck, changed or bought back by the mints of the bank.
   - **Remove bank…** (with confirmation): removes the bank, all its mints and exchange offices. Coins already struck keep their names, but no mint changes or buys them back any more.
-  - **New exchange office here…**: a field sets its name (empty = *Exchange office of* the bank), two sliders its rate (coins given, coins given back) and one checkbox per other bank the banks it changes with. It appears 2 blocks in front of you.
+  
+  After an edit or a removal, the menu comes back to the same page of the list.
 - **The page of a mint** (or of an exchange office, marked ⇄) gives its position and trades, with a **Teleport** button, an **Edit…** button (its name and families of trades, or for an exchange office its name, rate and banks) and a **Remove…** button that asks for confirmation. Removing a mint doesn't affect the coins of its bank.
 - **Help…**: how banks, mints, coins, names and editing work, and who can use the menu.
 
 Creating or editing a bank or a mint runs an operator command (`/function minted_coins:admin/…`), so Minecraft asks you to confirm it. The other buttons use `/trigger minted_coins.mint.menu`, so no confirmation screen appears. Mints that aren't loaded follow the changes the next time their chunk is loaded, and removed mints go away then. Minecraft doesn't tell data packs who is an operator, so the authorization stays when a player loses operator rights: remove it with `/execute as <player> run function minted_coins:revoke`, or for everyone with `/scoreboard players reset * minted_coins.op`. An operator can authorize another player with `/execute as <player> run function minted_coins:mint/menu`.
+
+### Bank owners
+
+To let players run a bank without making them operators, an operator opens **Owners (N)…** on the page of the bank, then **Add an owner…** and types the name of a player who is online. The new owner gets a message with a link to open the menu. Each owner has a **remove** button on the same page.
+
+An owner opens the menu with `/trigger minted_coins.mint.menu` and only sees the banks they own. They can:
+
+- place a **mint** of the bank, named after it, with every family of trades except the coins of other banks;
+- place an **exchange office** of the bank, for every other bank, at 10 coins for 9;
+- remove the mints and exchange offices of the bank, and the shops opened with its licences.
+
+Owners don't change names, rates or trades, and don't teleport: in vanilla, a player who isn't an operator can only send numbers from a dialog, not text or commands. An operator can then edit what they placed. Removing an owner leaves their mints, exchange offices and shops in place.
 
 Dialogs are only loaded with the world: after updating the data pack, `/reload` is not enough for the menus, leave and rejoin the world.
 
@@ -101,7 +118,7 @@ Each mint of version 1.0 becomes a bank with the same name, coins and settings, 
 
 ### Resource packs
 
-Every menu and chat message is translatable: the data pack shows English text, and the companion resource pack translates it (English, French, German and Spanish) and adds coin icons to the menus.
+Every menu and chat message is translatable: the data pack shows English text, and the companion resource pack translates it (English, French, German and Spanish) and adds coin icons to the menus. It also gives coins, small coins, the purse, the counter of the mints and the items of the shops (licence, key and sign) their own models, in 3D in hand.
 
 Without a resource pack, coins look like nuggets (or prismarine crystals) with their own name. Each coin carries a `custom_model_data` string (`minted_coins:copper_coin`, `minted_coins:iron_coin`, `minted_coins:gold_coin`, `minted_coins:diamond_coin`, and `minted_coins:small_<metal>_coin` for small coins) that a resource pack can use to give them a dedicated model.
 
@@ -111,6 +128,7 @@ Without a resource pack, coins look like nuggets (or prismarine crystals) with t
 | ---------------------------- | ---------------------------- |
 | **Minecraft versions** | 26.3                         |
 | **Type**               | Data Pack (no mods required) |
+| **Recommended**        | Minted Coins Resources, the companion resource pack |
 | **License**            | All Rights Reserved ([details](LICENSE)) |
 
 ## 📥 Installation

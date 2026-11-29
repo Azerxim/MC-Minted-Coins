@@ -9,6 +9,7 @@ execute store result score $ver minted_coins.data run data get storage minted_co
 # (the old villager keeps its outdated version: the check stops there)
 execute unless score @s minted_coins.shop_ver = $ver minted_coins.data run function minted_coins:shop/rebuild
 execute unless score @s minted_coins.shop_ver = $ver minted_coins.data run return 0
+function minted_coins:shop/name_visible
 function minted_coins:shop/settle
 scoreboard players set $i minted_coins.data 0
 data modify storage minted_coins:tmp oq set value []

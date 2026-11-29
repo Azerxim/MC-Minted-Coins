@@ -3,6 +3,7 @@
 # already settled restart at 0, and the entry is saved.
 execute store result score @s minted_coins.shop_ver run data get storage minted_coins:tmp shop.ver
 data modify entity @s CustomName set from storage minted_coins:tmp shop.name
+function minted_coins:shop/name_visible
 data modify storage minted_coins:tmp recipes set value []
 data modify storage minted_coins:tmp oq set value []
 data modify storage minted_coins:tmp oq set from storage minted_coins:tmp shop.offers
